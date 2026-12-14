@@ -1,27 +1,27 @@
 # Lab 01 – Workstation Setup and System Inspection
 
-## Why I did this lab
+ ## Why I did this lab
 
 I'm working toward a career in IT and wanted to get more comfortable with Windows and Linux outside of just studying for certifications. For this first lab, I set up a Windows 11 virtual machine on my Intel MacBook and used my existing Ubuntu VM to practice finding system information from the command line.
 
 My goal was to understand what the commands actually tell me and when I would use them in an IT support role.
 
-## Lab environment
+ ## Lab environment
 
 | Configuration | Windows | Ubuntu |
 |---|---|---|
 | Virtualization software | UTM / QEMU | VirtualBox |
 | Operating system | Windows 11 Home 25H2 | Ubuntu 24.04.4 LTS |
 | Architecture | x64 | x86_64 |
-| Virtual CPUs | Not verified | 2 |
-| RAM | 8 GB | 7.8 GiB usable |
-| Virtual disk | Approximately 100 GB | 64 GiB |
+| Virtual CPUs | 6 | 2 |
+| RAM | 8 GB | 7.8 GB usable |
+| Virtual disk | Approximately 100 GB | 64 GB |
 | IPv4 address | 192.168.64.3 | 10.0.2.15 |
 | IP assignment | DHCP | DHCP |
 
-## 1. Setting up Windows
+ ## 1. Setting up Windows
 
-Before downloading Windows, I checked my Mac's processor architecture using `uname -m`. The result was `x86_64`, so I chose the x64 installation ISO rather than ARM64. I learned why matching the guest and host architecture allows virtualization without translating CPU instructions between architectures.
+Before downloading Windows, I checked my Mac's processor architecture using `uname -m`. The result was `x86_64`, so I chose the `x64` installation ISO rather than `ARM64`. I learned why matching the guest and host architecture allows virtualization without translating CPU instructions between architectures.
 
 I also learned why I shouldn't allocate all of my host's RAM to a VM. The host still needs memory to run its own operating system and applications.
 
@@ -30,7 +30,7 @@ I installed Windows 11 and verified the installation through Windows Settings. I
 ![Windows edition](screenshots/windows-edition.png)
 ![Windows device specifications](screenshots/windows-device-specs.png)
 
-## 2. Inspecting Windows
+ ## 2. Inspecting Windows
 
 I started with Command Prompt and then moved to PowerShell to get familiar with both tools.
 
@@ -55,7 +55,7 @@ The C: drive had 99.02 GB of capacity and 74.12 GB available. I also identified 
 ![Storage volumes](screenshots/powershell-volumes.png)
 ![Disk partitions](screenshots/powershell-partitions.png)
 
-## 3. Troubleshooting an OS reporting discrepancy
+ ## 3. Troubleshooting an OS reporting discrepancy
 
 While reviewing the PowerShell output, I noticed that `Get-ComputerInfo` reported Windows 10 Home even though I had installed Windows 11.
 
@@ -77,7 +77,7 @@ The second command reported Microsoft Windows 11 Home, build 26200, which agreed
 
 My takeaway was that I shouldn't assume a system is broken based on one command's output. Comparing information from different sources can help avoid unnecessary changes.
 
-## 4. Inspecting Ubuntu
+ ## 4. Inspecting Ubuntu
 
 I repeated the workstation inspection in Ubuntu to see how the same concepts apply in Linux.
 
@@ -103,7 +103,7 @@ I also found that Ubuntu had an IP address of `10.0.2.15/24` and a default gatew
 
 ![Ubuntu routing table](screenshots/ubuntu-routing-table.png)
 
-## What I learned
+ ## What I learned
 
 The biggest takeaway from this lab was that Windows and Linux have different commands, but many of the concepts are the same. Both have user accounts, memory, storage, network interfaces and ways to inspect system information.
 
@@ -111,6 +111,5 @@ Storage terminology took me a little longer to understand. I found it easier to 
 
 For my next lab, I want to move beyond inspecting systems and practice creating user accounts, managing groups and troubleshooting access issues.
 
-## Screenshots
 
-Additional command outputs are available in the [screenshots folder](screenshots/). Personal identifiers have been covered with opaque redactions. Private lab IPv4 addresses are retained for learning purposes.
+I've included additional screenshots of my command outputs in the [screenshots folder](screenshots/).
